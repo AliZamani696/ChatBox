@@ -43,7 +43,8 @@ INSTALLED_APPS = [
 
 
 
-    'Accounts'
+    'Accounts',
+    'Posts'
 ]
 
 MIDDLEWARE = [
