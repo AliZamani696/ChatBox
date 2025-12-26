@@ -1,3 +1,4 @@
+from enum import unique
 from django.db import models
 from django.contrib.auth.base_user import BaseUserManager
 from django.utils.translation import gettext_lazy as _
@@ -63,10 +64,11 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
 
 class UserProfile(models.Model):
-    username = models.CharField(max_length=80)
+    user = models.OneToOneField(CustomUser,on_delete=models.CASCADE)
+    username = models.CharField(max_length=150,unique=True)
     bio = models.TextField()
     image = models.ImageField()
 
 
     def __str__(self):
-        return self.username
+        return self.user.email
