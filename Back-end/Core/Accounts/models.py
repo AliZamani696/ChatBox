@@ -57,3 +57,16 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.email
+
+
+
+
+
+class UserProfile(models.Model):
+    username = models.CharField(max_length=80)
+    bio = models.TextField()
+    image = models.ImageField()
+
+
+    def __str__(self):
+        return self.username
